@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h2>Predict Species</h2>
+        <a class="button secondary" href="{{ url_for('index') }}">Saved Records</a>
+    </div>
+    {% if prediction_result %}
+        <div class="result">
+            <span>Predicted Species</span>
+            <strong>{{ prediction_result }}</strong>
+        </div>
+    {% endif %}
+    <form class="grid" method="post">
+        <label>
+            Island
+            <select name="island" required>
+                {% for island in ["Biscoe", "Dream", "Torgersen"] %}
+                    <option value="{{ island }}" {% if entered_data and entered_data.island == island %}selected{% endif %}>{{ island }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Sex
+            <select name="sex" required>
+                {% for sex in ["Female", "Male"] %}
+                    <option value="{{ sex }}" {% if entered_data and entered_data.sex == sex %}selected{% endif %}>{{ sex }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Bill Length (mm)
+            <input type="number" name="bill_length_mm" min="0" step="0.01" required value="{{ entered_data.bill_length_mm if entered_data else '' }}">
+        </label>
+        <label>
+            Bill Depth (mm)
+            <input type="number" name="bill_depth_mm" min="0" step="0.01" required value="{{ entered_data.bill_depth_mm if entered_data else '' }}">
+        </label>
+        <label>
+            Flipper Length (mm)
+            <input type="number" name="flipper_length_mm" min="0" step="0.01" required value="{{ entered_data.flipper_length_mm if entered_data else '' }}">
+        </label>
+        <label>
+            Body Mass (g)
+            <input type="number" name="body_mass_g" min="0" step="0.01" required value="{{ entered_data.body_mass_g if entered_data else '' }}">
+        </label>
+        <div class="form-actions">
+            <a class="button secondary" href="{{ url_for('index') }}">Cancel</a>
+            <button class="button" type="submit">Predict</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h2>{{ action }} Prediction</h2>
+        <a class="button secondary" href="{{ url_for('index') }}">Back</a>
+    </div>
+    <form class="grid" method="post">
+        <label>
+            Island
+            <select name="island" required>
+                {% for island in ["Biscoe", "Dream", "Torgersen"] %}
+                    <option value="{{ island }}" {% if prediction and prediction.island == island %}selected{% endif %}>{{ island }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Sex
+            <select name="sex" required>
+                {% for sex in ["Female", "Male"] %}
+                    <option value="{{ sex }}" {% if prediction and prediction.sex == sex %}selected{% endif %}>{{ sex }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Bill Length (mm)
+            <input type="number" name="bill_length_mm" min="0" step="0.01" required value="{{ prediction.bill_length_mm if prediction else '' }}">
+        </label>
+        <label>
+            Bill Depth (mm)
+            <input type="number" name="bill_depth_mm" min="0" step="0.01" required value="{{ prediction.bill_depth_mm if prediction else '' }}">
+        </label>
+        <label>
+            Flipper Length (mm)
+            <input type="number" name="flipper_length_mm" min="0" step="0.01" required value="{{ prediction.flipper_length_mm if prediction else '' }}">
+        </label>
+        <label>
+            Body Mass (g)
+            <input type="number" name="body_mass_g" min="0" step="0.01" required value="{{ prediction.body_mass_g if prediction else '' }}">
+        </label>
+        <div class="form-actions">
+            <a class="button secondary" href="{{ url_for('index') }}">Cancel</a>
+            <button class="button" type="submit">{{ action }} Record</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
